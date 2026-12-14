@@ -14,6 +14,10 @@ At every step the simulator shows:
 
 Written in **Go** (standard library only, no third-party dependencies).
 
+**Repository:** <https://github.com/wholewlrdslatt/tapewise>
+
+**Quick start (macOS):** install Go (`brew install go`), then from the project folder run `./run.sh`
+
 ---
 
 ## Contents
@@ -55,13 +59,22 @@ go version        # should print go1.21 or newer
 ### 1.2 Get the source
 
 ```bash
-git clone <this-repository-url> tapewise
+git clone https://github.com/wholewlrdslatt/tapewise.git
 cd tapewise
 ```
 
-(Or download the ZIP, unzip it, and `cd` into the folder.)
+(Or unzip the submitted archive and `cd` into the `tapewise` folder.)
 
-### 1.3 Build
+### 1.3 Build and run in one step (execution script)
+
+```bash
+chmod +x run.sh   # only needed if the file lost its executable bit when unzipped
+./run.sh          # checks for Go, builds, and starts the interactive simulator
+./run.sh -m pairs -i aabaa   # flags are passed through to tapewise
+./run.sh test     # runs the test suite
+```
+
+### 1.4 Build manually
 
 ```bash
 go build -o tapewise .
@@ -75,7 +88,7 @@ make build
 
 This produces a single executable named `tapewise` in the project folder.
 
-### 1.4 Run
+### 1.5 Run
 
 ```bash
 ./tapewise
@@ -90,7 +103,7 @@ go run .
 > **Tip:** The default macOS Terminal and iTerm2 both show the box-drawing characters and colours
 > correctly. If your terminal shows odd escape codes, add `-no-color`.
 
-### 1.5 Optional: install it on your PATH
+### 1.6 Optional: install it on your PATH
 
 ```bash
 go install .                       # installs to $(go env GOPATH)/bin
@@ -98,7 +111,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"   # add this line to ~/.zshrc to keep i
 tapewise
 ```
 
-### 1.6 Command-line flags
+### 1.7 Command-line flags
 
 | Command | What it does |
 |---|---|
@@ -368,6 +381,7 @@ explains why (for example: `symbol 'X' at position 3 is not in Σ = {a, b}`).
 │   ├── machine.go       Engine: Definition (7-tuple), validation, Machine, Step/Run, limits
 │   ├── machines.go      The three built-in machines (orf, bookend, pairs)
 │   └── machine_test.go  Unit tests
+├── run.sh               Execution script: checks for Go, builds, runs (or `./run.sh test`)
 ├── Makefile
 ├── go.mod
 └── README.md
